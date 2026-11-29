@@ -44,6 +44,7 @@ function AlbumContent() {
 
   const [comments, setComments] = useState<CommentItem[]>([]);
   const [settings, setSettings] = useState<AlbumSettings>(DEFAULT_SETTINGS);
+  const [settingsLoading, setSettingsLoading] = useState(true);
   const [totalViews, setTotalViews] = useState<number | null>(null);
 
   const [activeView, setActiveView] = useState<AppView>('inicio');
@@ -139,7 +140,10 @@ function AlbumContent() {
     );
 
     const unsubComments = subscribeComments(isBootstrappedAdmin, setComments, () => {});
-    const unsubSettings = subscribeAlbumSettings(setSettings, () => {});
+    const unsubSettings = subscribeAlbumSettings(
+      (next) => { setSettings(next); setSettingsLoading(false); },
+      () => setSettingsLoading(false)
+    );
     const unsubViews = subscribeHomePageViews(setTotalViews, () => {});
 
     return () => {
@@ -346,11 +350,19 @@ function AlbumContent() {
                 <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-12">
                   <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-stretch">
                     <div className="lg:col-span-6 flex flex-col justify-between space-y-6">
-                      <div className="space-y-4">
-                        <p className="font-mono text-xs uppercase tracking-widest text-[var(--accent-terracotta)]">LICENCIATURA E BACHARELADO EM GEOGRAFIA - 1996</p>
-                        <h1 className="font-serif text-3xl sm:text-4xl lg:text-[3rem] font-semibold text-[var(--text-primary)] leading-[1.06] tracking-tight">{settings.heroTitle}</h1>
-                        <p className="text-sm sm:text-base text-[var(--text-muted)] leading-relaxed max-w-xl">{settings.introText}</p>
-                      </div>
+                      {settingsLoading ? (
+                        <div className="space-y-4 animate-pulse" aria-hidden="true">
+                          <div className="h-3 w-48 bg-[var(--bg-surface-muted)]" />
+                          <div className="h-10 w-3/4 bg-[var(--bg-surface-muted)]" />
+                          <div className="h-16 w-full max-w-xl bg-[var(--bg-surface-muted)]" />
+                        </div>
+                      ) : (
+                        <div className="space-y-4">
+                          <p className="font-mono text-xs uppercase tracking-widest text-[var(--accent-terracotta)]">LICENCIATURA E BACHARELADO EM GEOGRAFIA - 1996</p>
+                          <h1 className="font-serif text-3xl sm:text-4xl lg:text-[3rem] font-semibold text-[var(--text-primary)] leading-[1.06] tracking-tight">{settings.heroTitle}</h1>
+                          <p className="text-sm sm:text-base text-[var(--text-muted)] leading-relaxed max-w-xl">{settings.introText}</p>
+                        </div>
+                      )}
                       <div className="flex flex-wrap items-center gap-4 pt-1">
                         <button type="button" onClick={() => handleSelectView('comentarios')} className="inline-flex items-center px-5 py-2.5 bg-[var(--accent-forest)] text-[var(--accent-forest-contrast)] text-sm font-medium hover:bg-[var(--accent-forest-hover)] transition-colors cursor-pointer whitespace-nowrap">{settings.heroSecondaryCta}</button>
                       </div>
