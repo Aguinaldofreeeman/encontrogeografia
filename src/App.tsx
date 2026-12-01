@@ -156,12 +156,13 @@ function AlbumContent() {
 
   const activePhotos: PhotoItem[] = useMemo(() => {
     if (hasRemotePhotos) return remotePhotos;
+    if (photosLoading) return [];
     return DEFAULT_SEED_PHOTOS.map((item, idx) => ({
       ...item,
       createdAtMs: Date.now() - idx * 1000,
       isSeedPreview: true,
     }));
-  }, [hasRemotePhotos, remotePhotos]);
+  }, [hasRemotePhotos, photosLoading, remotePhotos]);
 
   const publicPhotos = useMemo(() => activePhotos.filter((p) => p.visibility === 'public'), [activePhotos]);
 
@@ -186,10 +187,7 @@ function AlbumContent() {
   }, [publicPhotos]);
 
   const featuredPhoto = useMemo(() => {
-    return (
-      publicPhotos.find((p) => p.featured) ||
-      publicPhotos[0] || { ...DEFAULT_SEED_PHOTOS[0], createdAtMs: Date.now(), isSeedPreview: true }
-    );
+    return publicPhotos.find((p) => p.featured) || publicPhotos[0] || null;
   }, [publicPhotos]);
 
   const categoryPhotos = useMemo(() => publicPhotos.filter((p) => p.category === activeCategory), [publicPhotos, activeCategory]);
@@ -368,18 +366,26 @@ function AlbumContent() {
                       </div>
                     </div>
                     <div className="lg:col-span-6">
-                      <div onClick={() => setSelectedPhoto(featuredPhoto)} role="button" tabIndex={0} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setSelectedPhoto(featuredPhoto); } }} className="relative h-full min-h-[240px] lg:min-h-[340px] border border-[var(--border-hairline)] bg-[var(--bg-surface-muted)] overflow-hidden cursor-pointer group">
-                        {heroImgError ? (
-                          <div className="w-full h-full flex flex-col items-center justify-center p-8 text-center text-[var(--text-muted)]"><Compass className="w-8 h-8 mb-3 opacity-60" /><p className="font-serif text-xl text-[var(--text-primary)]">{featuredPhoto.title}</p></div>
-                        ) : (
-                          <img src={featuredPhoto.imageUrl} alt={featuredPhoto.title} referrerPolicy="no-referrer" onError={() => setHeroImgError(true)} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.02]" />
-                        )}
-                        {featuredPhoto.photographer.trim() && !heroImgError && <span className="pointer-events-none select-none absolute top-3 right-3 font-mono text-[11px] tracking-wide text-[#F9F7F1]/60 drop-shadow-[0_1px_2px_rgba(0,0,0,0.45)]">© {featuredPhoto.photographer.trim()}</span>}
-                        <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/45 to-transparent p-6 text-[#F9F7F1]">
-                          <p className="font-mono text-[11px] uppercase tracking-widest text-[#E5DFD3] mb-1">{featuredPhoto.location}</p>
-                          <p className="font-serif text-xl sm:text-2xl font-medium leading-snug">{featuredPhoto.title}</p>
+                      {photosLoading ? (
+                        <div className="relative h-full min-h-[240px] lg:min-h-[340px] border border-[var(--border-hairline)] bg-[var(--bg-surface-muted)] animate-pulse" aria-hidden="true" />
+                      ) : featuredPhoto ? (
+                        <div onClick={() => setSelectedPhoto(featuredPhoto)} role="button" tabIndex={0} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setSelectedPhoto(featuredPhoto); } }} className="relative h-full min-h-[240px] lg:min-h-[340px] border border-[var(--border-hairline)] bg-[var(--bg-surface-muted)] overflow-hidden cursor-pointer group">
+                          {heroImgError ? (
+                            <div className="w-full h-full flex flex-col items-center justify-center p-8 text-center text-[var(--text-muted)]"><Compass className="w-8 h-8 mb-3 opacity-60" /><p className="font-serif text-xl text-[var(--text-primary)]">{featuredPhoto.title}</p></div>
+                          ) : (
+                            <img src={featuredPhoto.imageUrl} alt={featuredPhoto.title} referrerPolicy="no-referrer" onError={() => setHeroImgError(true)} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.02]" />
+                          )}
+                          {featuredPhoto.photographer.trim() && !heroImgError && <span className="pointer-events-none select-none absolute top-3 right-3 font-mono text-[11px] tracking-wide text-[#F9F7F1]/60 drop-shadow-[0_1px_2px_rgba(0,0,0,0.45)]">© {featuredPhoto.photographer.trim()}</span>}
+                          <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/45 to-transparent p-6 text-[#F9F7F1]">
+                            <p className="font-mono text-[11px] uppercase tracking-widest text-[#E5DFD3] mb-1">{featuredPhoto.location}</p>
+                            <p className="font-serif text-xl sm:text-2xl font-medium leading-snug">{featuredPhoto.title}</p>
+                          </div>
                         </div>
-                      </div>
+                      ) : (
+                        <div className="relative h-full min-h-[240px] lg:min-h-[340px] border border-[var(--border-hairline)] bg-[var(--bg-surface-muted)] flex items-center justify-center p-8 text-center text-[var(--text-muted)]">
+                          <Compass className="w-8 h-8 opacity-50" />
+                        </div>
+                      )}
                     </div>
                   </div>
                   <div className="mt-8 pt-6 border-t border-[var(--border-hairline)] grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-6">
