@@ -279,7 +279,7 @@ function AlbumContent() {
           </span>
           <div className="min-w-0">
             <strong className="block font-serif text-base font-semibold leading-tight text-white truncate">{settings.brandName}</strong>
-            <span className="block text-[11px] text-[var(--sidebar-text-muted)] truncate mt-0.5">{settings.courseTitle} · 1996</span>
+            <span className="block text-[11px] text-[var(--sidebar-text-muted)] truncate mt-0.5">{settings.courseTitle} · 1995</span>
           </div>
         </button>
         <button type="button" aria-label="Fechar menu" onClick={() => setMobileMenuOpen(false)} className="md:hidden p-1.5 rounded-lg text-[var(--sidebar-text-muted)] hover:text-white hover:bg-[var(--sidebar-hover)] cursor-pointer">
@@ -356,7 +356,7 @@ function AlbumContent() {
                         </div>
                       ) : (
                         <div className="space-y-4">
-                          <p className="font-mono text-xs uppercase tracking-widest text-[var(--accent-terracotta)]">LICENCIATURA E BACHARELADO EM GEOGRAFIA - 1996</p>
+                          <p className="font-mono text-xs uppercase tracking-widest text-[var(--accent-terracotta)]">Licenciatura e Bacharelado em Geografia · 1995</p>
                           <h1 className="font-serif text-3xl sm:text-4xl lg:text-[3rem] font-semibold text-[var(--text-primary)] leading-[1.06] tracking-tight">{settings.heroTitle}</h1>
                           <p className="text-sm sm:text-base text-[var(--text-muted)] leading-relaxed max-w-xl">{settings.introText}</p>
                         </div>
@@ -476,7 +476,7 @@ function AlbumContent() {
           <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-[var(--text-muted)]">
             <div className="space-y-1">
               <p className="font-serif text-base font-semibold text-[var(--text-primary)]">{settings.courseTitle} — {settings.degreeLabel}</p>
-              <p>{settings.institution} · 1996</p>
+              <p>{settings.institution} · 1995</p>
               {settings.footerNote.trim() !== '' && <p className="text-[var(--text-subtle)]">{settings.footerNote}</p>}
             </div>
             <div className="flex flex-wrap items-center gap-5">
