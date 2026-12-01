@@ -915,7 +915,7 @@ export function AdminDrawer({
                           src={imageUrl}
                           alt="Pré-visualização"
                           referrerPolicy="no-referrer"
-                          className="w-24 h-18 object-cover border border-[var(--border-hairline)]"
+                          className="w-24 h-18 object-cover object-top border border-[var(--border-hairline)]"
                         />
                         <div className="min-w-0 flex-1 text-xs text-[var(--text-muted)]">
                           <p className="font-medium text-[var(--text-primary)]">Pré-visualização carregada</p>
@@ -1086,7 +1086,7 @@ export function AdminDrawer({
                               src={item.imageUrl}
                               alt={item.title}
                               referrerPolicy="no-referrer"
-                              className="w-20 h-16 object-cover border border-[var(--border-hairline)] shrink-0"
+                              className="w-20 h-16 object-cover object-top border border-[var(--border-hairline)] shrink-0"
                             />
                             <div className="min-w-0 space-y-1">
                               <div className="flex flex-wrap items-center gap-2 text-xs text-[var(--text-muted)]">

@@ -373,7 +373,7 @@ function AlbumContent() {
                           {heroImgError ? (
                             <div className="w-full h-full flex flex-col items-center justify-center p-8 text-center text-[var(--text-muted)]"><Compass className="w-8 h-8 mb-3 opacity-60" /><p className="font-serif text-xl text-[var(--text-primary)]">{featuredPhoto.title}</p></div>
                           ) : (
-                            <img src={featuredPhoto.imageUrl} alt={featuredPhoto.title} referrerPolicy="no-referrer" onError={() => setHeroImgError(true)} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.02]" />
+                            <img src={featuredPhoto.imageUrl} alt={featuredPhoto.title} referrerPolicy="no-referrer" onError={() => setHeroImgError(true)} className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.02]" />
                           )}
                           {featuredPhoto.photographer.trim() && !heroImgError && <span className="pointer-events-none select-none absolute top-3 right-3 font-mono text-[11px] tracking-wide text-[#F9F7F1]/60 drop-shadow-[0_1px_2px_rgba(0,0,0,0.45)]">© {featuredPhoto.photographer.trim()}</span>}
                           <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/45 to-transparent p-6 text-[#F9F7F1]">

@@ -43,7 +43,7 @@ export function PhotoCard({
             loading="lazy"
             decoding="async"
             onError={() => setImgFailed(true)}
-            className="w-full h-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.02]"
+            className="w-full h-full object-cover object-top transition-transform duration-300 ease-out group-hover:scale-[1.02]"
           />
         )}
 
